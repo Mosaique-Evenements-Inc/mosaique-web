@@ -767,6 +767,9 @@ This document is the source of truth for implementation status. The existence of
 
 ### Tree Link V1
 
+- The Instagram, TikTok, and Facebook cards now link to the approved Mosaïque destinations
+  in all three locales.
+
 - **QR entry.** The printed `/tree` URL redirects to `/es/tree/`. English Tree content
   lives at `/tree/en/`, which preserves the separate English version for links and metadata.
 

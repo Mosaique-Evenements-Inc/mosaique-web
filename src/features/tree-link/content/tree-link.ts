@@ -33,9 +33,21 @@ export const treeLinkContent = {
     ] satisfies readonly TreeLinkEventSlot[],
   },
   socials: [
-    { id: "instagram", label: "Instagram", url: null },
-    { id: "tiktok", label: "TikTok", url: null },
-    { id: "facebook", label: "Facebook", url: null },
+    {
+      id: "instagram",
+      label: "Instagram",
+      url: "https://www.instagram.com/mosaiqueevenements",
+    },
+    {
+      id: "tiktok",
+      label: "TikTok",
+      url: "https://www.tiktok.com/@mosaiqueevenements",
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      url: "https://www.facebook.com/share/1EmrcfdrXE/?mibextid=wwXIfr",
+    },
   ] satisfies readonly TreeLinkSocial[],
   collaborators: footerCollaborators,
 } as const;
