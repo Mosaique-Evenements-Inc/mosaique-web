@@ -63,7 +63,7 @@ const {
         ) : socialIcon ? (
           <TreeLinkSocialIcon name={socialIcon} />
         ) : (
-          icon && <Icon name={icon} size={24} />
+          <slot name="icon">{icon && <Icon name={icon} size={24} />}</slot>
         )}
       </span>
       <span class="tree-link-card__copy">
@@ -101,7 +101,7 @@ const {
         ) : socialIcon ? (
           <TreeLinkSocialIcon name={socialIcon} />
         ) : (
-          icon && <Icon name={icon} size={24} />
+          <slot name="icon">{icon && <Icon name={icon} size={24} />}</slot>
         )}
       </span>
       <span class="tree-link-card__copy">

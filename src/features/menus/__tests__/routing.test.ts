@@ -106,6 +106,7 @@ test("production registry emits localized Alfajores Fleur and Noche Velitas page
   ]) {
     const tree = await readFile(new URL(`${treePath}index.html`, distUrl), "utf8");
     assert.ok(tree.includes('href="/es/menu/noche-velitas/"'));
+    assert.match(tree, /<img[^>]*class="tree-link-card__photo"/);
     assert.match(tree, /hreflang="en-CA" href="[^"]*\/tree\/en\/"/);
     const menu = await readFile(
       new URL(`${prefix}menu/noche-velitas/index.html`, distUrl),
@@ -116,7 +117,11 @@ test("production registry emits localized Alfajores Fleur and Noche Velitas page
     assert.equal((menu.match(/<img[^>]*class="[^"]*menu-page__tree-image"/g) ?? []).length, 8);
     assert.equal((menu.match(/<img[^>]*class="menu-page__dish-photo"/g) ?? []).length, 8);
     assert.ok(menu.includes("menu-page--tree"));
-    assert.match(menu, /<h1[^>]*>Noche Velitas\s*<span[^>]*aria-hidden="true">🎄 🕯️<\/span>/);
+    assert.match(
+      menu,
+      /<h1[^>]*>Noche Velitas\s*<span[^>]*aria-hidden="true">🎄 🕯️ 🇨🇴<\/span>/,
+    );
+    assert.ok(menu.includes("tree-link--velitas"));
     assert.match(menu, /<p class="tree-link__tagline">[^<]+<\/p>/);
     for (const oldSlug of ["bocaditos", "noche-velita"]) {
       const legacy = await readFile(

@@ -35,6 +35,7 @@ const { provider, menu, locale } = Astro.props;
 const copy = getMenuUiCopy(locale);
 const theme = resolveMenuTheme(provider);
 const treeAppearance = theme.appearance === "tree";
+const velitas = provider.id === "bocaditos";
 const treeThemeCopy = getTreeLinkTranslations(locale).theme;
 const themeStyle = projectMenuTheme(theme);
 const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
@@ -69,7 +70,12 @@ const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
     }
     <div class="menu-page__composition">
       <MenuLanguageSwitcher {provider} {locale} currentUrl={Astro.url} label={copy.languages} />
-      <div class={treeAppearance ? "tree-link" : "menu-page__inner"}>
+      <div
+        class:list={[
+          treeAppearance ? "tree-link" : "menu-page__inner",
+          { "tree-link--velitas": velitas },
+        ]}
+      >
         {
           treeAppearance && (
             <TreeLinkThemeToggle
@@ -89,13 +95,13 @@ const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
               tagline={menu.description}
               location={treeLinkContent.brand.location}
             >
-              {provider.id === "bocaditos" && (
+              {velitas && (
                 <span
                   slot="title-decoration"
                   class="menu-page__title-decoration"
                   aria-hidden="true"
                 >
-                  🎄 🕯️
+                  🎄 🕯️ 🇨🇴
                 </span>
               )}
             </TreeLinkIdentity>

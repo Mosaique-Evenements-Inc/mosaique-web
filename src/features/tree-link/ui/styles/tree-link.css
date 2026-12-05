@@ -61,6 +61,23 @@ html[data-tree-link-theme="dark"] .tree-link-page {
     color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 
+.tree-link--velitas::before {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: clamp(2.75rem, 8vw, 4rem);
+  aspect-ratio: 1;
+  background: linear-gradient(
+    135deg,
+    transparent 12%,
+    var(--color-flag-colombia-yellow) 12% 32%,
+    var(--color-flag-colombia-blue) 32% 42%,
+    var(--color-flag-colombia-red) 42% 52%,
+    transparent 52%
+  );
+  content: "";
+  pointer-events: none;
+}
+
 .tree-link__identity {
   display: flex;
   flex-direction: column;
@@ -283,6 +300,13 @@ html[data-tree-link-theme="dark"] .tree-link-card--highlight::before {
 
 .tree-link-card__icon--social {
   background: transparent;
+}
+
+.tree-link-card__photo {
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .tree-link-card__icon--brand {
@@ -619,6 +643,10 @@ html[data-tree-link-theme="dark"] .tree-link-collaborator__logo[data-logo-tone="
   background: var(--color-surface);
   color: var(--color-text-primary);
   cursor: pointer;
+}
+
+.tree-link--velitas .tree-link-theme__trigger {
+  background: color-mix(in srgb, var(--color-surface) 80%, transparent);
 }
 
 .tree-link-theme__sun,

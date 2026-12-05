@@ -872,7 +872,7 @@ html:has(.menu-page) {
 }
 
 .menu-page--tree p.tree-link__tagline {
-  font-size: clamp(0.875rem, 3vw, 1.05rem);
+  font-size: var(--text-caption-size);
 }
 
 .menu-page__title-decoration {

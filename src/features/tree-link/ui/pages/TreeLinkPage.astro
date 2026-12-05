@@ -1,5 +1,6 @@
 ---
 import { getLocalizedHref, getLocaleFromUrl } from "@/core/i18n";
+import velitasCandles from "@/assets/images/menus/bocaditos/noche-velitas-candles.webp";
 import websiteIcon from "@/assets/logos/mosaique_logo_i.png";
 import { treeLinkContent } from "@/features/tree-link/content/tree-link";
 import { getTreeLinkTranslations } from "@/features/tree-link/i18n";
@@ -40,7 +41,7 @@ const canonicalShareUrl = Astro.site ? new URL(treePath, Astro.site).href : unde
     data-cursor-halftone
   >
     <CursorHalftone />
-    <article class="tree-link" aria-labelledby="tree-link-page-title">
+    <article class="tree-link tree-link--velitas" aria-labelledby="tree-link-page-title">
       <TreeLinkThemeToggle
         switchToDarkLabel={treeText.theme.switchToDark}
         switchToLightLabel={treeText.theme.switchToLight}
@@ -85,8 +86,16 @@ const canonicalShareUrl = Astro.site ? new URL(treePath, Astro.site).href : unde
           label={treeText.menuLabel}
           description={getLocalizedMenu(bocaditosMenu, locale).title}
           href={getLocalizedHref(getMenuContentPath(bocaditosMenu), "es")}
-          icon="menu"
-        />
+        >
+          <img
+            slot="icon"
+            class="tree-link-card__photo"
+            src={velitasCandles.src}
+            alt=""
+            width={120}
+            height={120}
+          />
+        </TreeLinkActionCard>
         <TreeLinkActionCard
           label={treeText.websiteLabel}
           description={treeText.websiteDescription}

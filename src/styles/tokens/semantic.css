@@ -6,6 +6,9 @@
 
 :root {
   --color-mosaique-green: #0b241c;
+  --color-flag-colombia-yellow: #fcd116;
+  --color-flag-colombia-blue: #003893;
+  --color-flag-colombia-red: #ce1126;
   --color-background-ivory: var(--color-cream-100);
   --color-overlay-image: color-mix(in srgb, var(--color-primary) 34%, transparent);
 
