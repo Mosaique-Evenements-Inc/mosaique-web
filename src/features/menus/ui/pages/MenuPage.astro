@@ -6,6 +6,12 @@ import Icon from "@/core/common/ui/components/Icon.astro";
 import { footerContent } from "@/features/site-shell/content/footer";
 import Heading from "@/core/common/ui/components/Heading.astro";
 import Text from "@/core/common/ui/components/Text.astro";
+import CursorHalftone from "@/features/home/ui/components/CursorHalftone.astro";
+import { treeLinkContent } from "@/features/tree-link/content/tree-link";
+import TreeLinkIdentity from "@/features/tree-link/ui/components/TreeLinkIdentity.astro";
+import { getTreeLinkTranslations } from "@/features/tree-link/i18n";
+import TreeLinkThemeInit from "@/features/tree-link/ui/components/TreeLinkThemeInit.astro";
+import TreeLinkThemeToggle from "@/features/tree-link/ui/components/TreeLinkThemeToggle.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { resolveMenuTheme, type MenuContent, type MenuProvider } from "@/features/menus";
 import { getMenuUiCopy } from "../copy";
@@ -16,6 +22,7 @@ import { projectMenuTheme } from "../theme";
 import { menuLogoAssets } from "../assets/logos";
 
 import "@fontsource-variable/quicksand";
+import "@/features/tree-link/ui/styles/tree-link.css";
 import "../styles/menu-page.css";
 
 interface Props {
@@ -27,6 +34,8 @@ interface Props {
 const { provider, menu, locale } = Astro.props;
 const copy = getMenuUiCopy(locale);
 const theme = resolveMenuTheme(provider);
+const treeAppearance = theme.appearance === "tree";
+const treeThemeCopy = getTreeLinkTranslations(locale).theme;
 const themeStyle = projectMenuTheme(theme);
 const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
 ---
@@ -34,61 +43,103 @@ const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
 <BaseLayout
   title={`${menu.title} — ${copy.menu} — MOSAÏQUE ÉVÉNEMENTS`}
   description={`${copy.menu} — ${menu.description ?? menu.title}`}
+  webThemeEnabled={!treeAppearance}
 >
-  <main class="menu-page" id="main-content" tabindex="-1" style={themeStyle}>
-    <div class="menu-page__atmosphere" aria-hidden="true">
-      <span class="menu-page__stamp menu-page__stamp--first"></span>
-      <span class="menu-page__stamp menu-page__stamp--second"></span>
-      <span class="menu-page__stamp menu-page__stamp--third"></span>
-    </div>
+  <Fragment slot="head">{treeAppearance && <TreeLinkThemeInit />}</Fragment>
+  <main
+    class:list={[
+      "menu-page",
+      { "menu-page--tree tree-link-page cursor-halftone": treeAppearance },
+    ]}
+    id="main-content"
+    tabindex="-1"
+    style={themeStyle}
+    data-cursor-halftone={treeAppearance ? "" : undefined}
+  >
+    {
+      treeAppearance ? (
+        <CursorHalftone />
+      ) : (
+        <div class="menu-page__atmosphere" aria-hidden="true">
+          <span class="menu-page__stamp menu-page__stamp--first" />
+          <span class="menu-page__stamp menu-page__stamp--second" />
+          <span class="menu-page__stamp menu-page__stamp--third" />
+        </div>
+      )
+    }
     <div class="menu-page__composition">
       <MenuLanguageSwitcher {provider} {locale} currentUrl={Astro.url} label={copy.languages} />
-      <div class="menu-page__inner">
-        <header class="menu-page__header">
-          <div class="menu-page__brand-identity">
-            {
-              theme.logo && logoImage && (
-                <div class="menu-page__brand">
-                  <Image
-                    src={logoImage}
-                    alt={theme.logo.alt}
-                    class="menu-page__brand-logo"
-                    width={logoImage.width}
-                    height={logoImage.height}
-                    loading="eager"
-                    decoding="async"
-                  />
+      <div class={treeAppearance ? "tree-link" : "menu-page__inner"}>
+        {
+          treeAppearance && (
+            <TreeLinkThemeToggle
+              switchToDarkLabel={treeThemeCopy.switchToDark}
+              switchToLightLabel={treeThemeCopy.switchToLight}
+            />
+          )
+        }
+        {
+          treeAppearance ? (
+            <TreeLinkIdentity
+              headingId="menu-page-title"
+              name={treeLinkContent.brand.name}
+              qualifier={treeLinkContent.brand.qualifier}
+              brandHref={getLocalizedHref("/tree", locale)}
+              title={menu.title}
+              tagline={menu.description}
+              location={treeLinkContent.brand.location}
+            />
+          ) : (
+            <header class="menu-page__header">
+              <div class="menu-page__brand-identity">
+                {theme.logo && logoImage && (
+                  <div class="menu-page__brand">
+                    <Image
+                      src={logoImage}
+                      alt={theme.logo.alt}
+                      class="menu-page__brand-logo"
+                      width={logoImage.width}
+                      height={logoImage.height}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </div>
+                )}
+                <div class="menu-page__identity">
+                  <Heading as="h1" variant="heading-lg" class="menu-page__title">
+                    {menu.title}
+                  </Heading>
+                  <p class="menu-page__eyebrow">{copy.menu}</p>
+                  <div class="menu-page__ornament" aria-hidden="true">
+                    <span>∞</span>
+                  </div>
+                  {menu.description && (
+                    <Text variant="body-lg" class="menu-page__description">
+                      {menu.description}
+                    </Text>
+                  )}
                 </div>
-              )
-            }
-            <div class="menu-page__identity">
-              <Heading as="h1" variant="heading-lg" class="menu-page__title"
-                >{menu.title}</Heading
-              >
-              <p class="menu-page__eyebrow">{copy.menu}</p>
-              <div class="menu-page__ornament" aria-hidden="true"><span>∞</span></div>
-              {
-                menu.description && (
-                  <Text variant="body-lg" class="menu-page__description">
-                    {menu.description}
-                  </Text>
-                )
-              }
-            </div>
-          </div>
-          <MenuSocialLinks
-            links={provider.socialLinks}
-            providerTitle={menu.title}
-            label={copy.socialLinks}
-            opensNewTab={copy.opensNewTab}
-            followLabel={copy.follow}
-          />
-        </header>
+              </div>
+              <MenuSocialLinks
+                links={provider.socialLinks}
+                providerTitle={menu.title}
+                label={copy.socialLinks}
+                opensNewTab={copy.opensNewTab}
+                followLabel={copy.follow}
+              />
+            </header>
+          )
+        }
 
-        <div class="menu-page__sections">
+        <div class={treeAppearance ? undefined : "menu-page__sections"}>
           {
             menu.sections.map((section) => (
-              <MenuSection {section} {locale} relatedEvent={provider.relatedEvent} />
+              <MenuSection
+                {section}
+                {locale}
+                relatedEvent={provider.relatedEvent}
+                {treeAppearance}
+              />
             ))
           }
         </div>
@@ -102,15 +153,19 @@ const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
           >
             <a href="https://mosaiqueevenements.com" class="menu-page__attribution-link">
               <span class="menu-page__attribution-copy">{copy.attribution}</span>
-              <span class="menu-page__attribution-logo menu-page__mosaique">
-                <Image
-                  src={mosaiqueLogo}
-                  alt="MOSAÏQUE ÉVÉNEMENTS"
-                  width={330}
-                  format="webp"
-                  loading="lazy"
-                />
-              </span>
+              {
+                !treeAppearance && (
+                  <span class="menu-page__attribution-logo menu-page__mosaique">
+                    <Image
+                      src={mosaiqueLogo}
+                      alt="MOSAÏQUE ÉVÉNEMENTS"
+                      width={330}
+                      format="webp"
+                      loading="lazy"
+                    />
+                  </span>
+                )
+              }
             </a>
             {
               provider.relatedEvent && (
@@ -139,9 +194,14 @@ const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
               )
             }
           </div>
-          <p class="menu-page__location">
-            <Icon name="mapPin" size={13} />{footerContent.contact.location}
-          </p>
+          {
+            !treeAppearance && (
+              <p class="menu-page__location">
+                <Icon name="mapPin" size={13} />
+                {footerContent.contact.location}
+              </p>
+            )
+          }
         </footer>
       </div>
     </div>

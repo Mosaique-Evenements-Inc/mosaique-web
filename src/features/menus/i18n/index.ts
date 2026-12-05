@@ -1,9 +1,11 @@
 import type { LocaleDictionaries } from "../../../core/i18n/translation/contracts.ts";
 import type { MenuTranslation } from "../types/index.ts";
+import { bocaditosTranslations } from "./bocaditos.ts";
 
 // Only approved provider copy belongs here. Test fixtures never enter this registry.
 export const menuTranslations = {
   en: {
+    bocaditos: bocaditosTranslations.en,
     "alfajores-fleur": {
       title: "Alfajores Fleur",
       sections: {
@@ -46,6 +48,7 @@ export const menuTranslations = {
     },
   },
   es: {
+    bocaditos: bocaditosTranslations.es,
     "alfajores-fleur": {
       title: "Alfajores Fleur",
       sections: {
@@ -89,6 +92,7 @@ export const menuTranslations = {
     },
   },
   fr: {
+    bocaditos: bocaditosTranslations.fr,
     "alfajores-fleur": {
       title: "Alfajores Fleur",
       sections: {

@@ -13,6 +13,7 @@ const menuUiCopy = {
     closeDish: "Close dish details",
     mainDish: "Main course",
     dessert: "Dessert",
+    pendingPrice: "Price pending",
   },
   es: {
     languages: "Idioma del menú",
@@ -26,6 +27,7 @@ const menuUiCopy = {
     closeDish: "Cerrar detalles del plato",
     mainDish: "Plato principal",
     dessert: "Postre",
+    pendingPrice: "Precio pendiente",
   },
   fr: {
     languages: "Langue du menu",
@@ -39,6 +41,7 @@ const menuUiCopy = {
     closeDish: "Fermer les détails du plat",
     mainDish: "Plat principal",
     dessert: "Dessert",
+    pendingPrice: "Prix à confirmer",
   },
 } as const satisfies Record<
   Locale,
@@ -54,6 +57,7 @@ const menuUiCopy = {
     closeDish: string;
     mainDish: string;
     dessert: string;
+    pendingPrice: string;
   }
 >;
 

@@ -2,6 +2,8 @@ import type { MenuProvider } from "../types/index.ts";
 import { menuTranslations } from "../i18n/index.ts";
 import { validateMenuRegistry } from "../utils/validate.ts";
 
+import { bocaditosMenu } from "./bocaditos.ts";
+
 export const menuProviders: readonly MenuProvider[] = [
   {
     id: "alfajores-fleur",
@@ -60,6 +62,7 @@ export const menuProviders: readonly MenuProvider[] = [
       ],
     },
   },
+  bocaditosMenu,
 ];
 
 validateMenuRegistry(menuProviders, menuTranslations);

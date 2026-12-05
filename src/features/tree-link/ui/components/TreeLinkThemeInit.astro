@@ -1,0 +1,18 @@
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const systemTheme = window.matchMedia?.("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+    let initialTheme = systemTheme;
+
+    try {
+      const storedTheme = window.localStorage.getItem("mosaique-tree-link-theme");
+      if (storedTheme === "light" || storedTheme === "dark") initialTheme = storedTheme;
+    } catch {
+      // The system preference remains available when browser storage is unavailable.
+    }
+
+    root.dataset.treeLinkTheme = initialTheme;
+  })();
+</script>

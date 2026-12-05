@@ -1,6 +1,7 @@
 export interface MenuItemRecord {
   id: string;
   price: number;
+  pricePending?: true;
   imageId?: MenuDishImageId;
 }
 

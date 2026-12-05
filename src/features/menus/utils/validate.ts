@@ -44,7 +44,7 @@ const validateTheme = (theme: MenuThemeConfig, label: string) => {
     "mutedTextColor",
     "accentColor",
   ] as const;
-  const optionalRoles = ["secondaryColor", "logo", "typography"] as const;
+  const optionalRoles = ["appearance", "secondaryColor", "logo", "typography"] as const;
   const allowedRoles: readonly string[] = [...requiredRoles, ...optionalRoles];
   const keys = Object.keys(theme);
   const missing = requiredRoles.filter((role) => !keys.includes(role));
@@ -56,6 +56,9 @@ const validateTheme = (theme: MenuThemeConfig, label: string) => {
   }
   for (const role of requiredRoles) {
     requireText(theme[role], `${label}.${role}`);
+  }
+  if (theme.appearance !== undefined && theme.appearance !== "tree") {
+    throw new Error(`${label}.appearance is not supported.`);
   }
   if (theme.secondaryColor !== undefined)
     requireText(theme.secondaryColor, `${label}.secondaryColor`);

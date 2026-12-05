@@ -12,9 +12,10 @@ interface Props {
   locale: Locale;
   id: string;
   dessert: boolean;
+  category?: string;
   relatedEvent?: MenuRelatedEvent;
 }
-const { item, locale, id, dessert, relatedEvent } = Astro.props;
+const { item, locale, id, dessert, relatedEvent, category } = Astro.props;
 const copy = getMenuUiCopy(locale);
 const image = item.imageId ? menuDishImages[item.imageId] : undefined;
 const eventLogo = relatedEvent ? menuLogoAssets[relatedEvent.logoAssetId] : undefined;
@@ -79,7 +80,7 @@ const eventLogo = relatedEvent ? menuLogoAssets[relatedEvent.logoAssetId] : unde
     <div class="menu-page__dish-panel">
       <p class="menu-page__dish-category">
         <MenuSectionIcon class="menu-page__dish-category-icon" {dessert} />
-        {dessert ? copy.dessert : copy.mainDish}
+        {category ?? (dessert ? copy.dessert : copy.mainDish)}
       </p>
       <h2 id={`${id}-title`}>{item.name}</h2>
       {
@@ -90,7 +91,7 @@ const eventLogo = relatedEvent ? menuLogoAssets[relatedEvent.logoAssetId] : unde
         )
       }
       <p class="menu-page__price menu-page__dish-price">
-        {formatMenuPrice(item.price, locale)}
+        {item.pricePending ? copy.pendingPrice : formatMenuPrice(item.price, locale)}
       </p>
       <div class="menu-page__dish-ornament" aria-hidden="true">∞</div>
     </div>

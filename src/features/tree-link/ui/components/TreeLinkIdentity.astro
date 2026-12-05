@@ -8,15 +8,23 @@ interface Props {
   headingId: string;
   name: string;
   qualifier: string;
-  tagline: string;
+  tagline?: string;
+  title?: string;
   location: string;
+  brandHref?: string;
 }
 
-const { headingId, name, qualifier, tagline, location } = Astro.props;
+const { headingId, name, qualifier, tagline, title, location, brandHref } = Astro.props;
+const BrandFrame = brandHref ? "a" : "span";
 ---
 
 <header class="tree-link__identity">
-  <span class="tree-link__brand-frame" aria-hidden="true">
+  <BrandFrame
+    class="tree-link__brand-frame"
+    href={brandHref}
+    aria-label={brandHref ? `${name} ${qualifier}` : undefined}
+    aria-hidden={brandHref ? undefined : "true"}
+  >
     <span class="tree-link__brand-crop">
       <Image
         src={completeLogo}
@@ -28,9 +36,11 @@ const { headingId, name, qualifier, tagline, location } = Astro.props;
         decoding="async"
       />
     </span>
-  </span>
-  <h1 id={headingId} class="visually-hidden">{name} {qualifier}</h1>
-  <p class="tree-link__tagline">{tagline}</p>
+  </BrandFrame>
+  <h1 id={headingId} class={title ? "tree-link__tagline" : "visually-hidden"}>
+    {title ?? `${name} ${qualifier}`}
+  </h1>
+  {tagline && <p class="tree-link__tagline">{tagline}</p>}
   <p class="tree-link__location">
     <Icon name="mapPin" size={14} strokeWidth={1.7} />
     <span>{location}</span>

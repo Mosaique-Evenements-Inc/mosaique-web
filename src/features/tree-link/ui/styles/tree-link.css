@@ -354,14 +354,16 @@ html[data-tree-link-theme="dark"] .tree-link-social-icon__tiktok-shadow--red {
   display: block;
 }
 
-.tree-link-card__copy strong {
+.tree-link-card__copy :is(strong, h3) {
+  margin: 0;
   font-family: var(--font-family-display);
   font-size: 0.9375rem;
   font-weight: 500;
   line-height: 1.25;
 }
 
-.tree-link-card__copy span {
+.tree-link-card__copy :is(span, p) {
+  margin: 0;
   margin-block-start: var(--space-1);
   color: var(--color-text-secondary);
   font-size: var(--text-caption-size);

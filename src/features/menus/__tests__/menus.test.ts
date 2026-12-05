@@ -103,8 +103,11 @@ const translations: MenuTranslationRegistry = {
 
 const copyTranslations = () => structuredClone(translations);
 
-test("production registry contains only Alfajores Fleur", () => {
-  assert.equal(menuProviders.length, 1);
+test("production registry resolves Alfajores Fleur and Bocaditos", () => {
+  assert.deepEqual(
+    menuProviders.map(({ slug }) => slug),
+    ["alfajores-fleur", "bocaditos"],
+  );
   assert.equal(menuProviders[0].id, "alfajores-fleur");
   assert.equal(menuProviders[0].slug, "alfajores-fleur");
   assert.equal(getMenuProviderBySlug("alfajores-fleur"), menuProviders[0]);

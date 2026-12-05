@@ -9,6 +9,7 @@ interface TreeLinkTranslations {
   metadataDescription: string;
   identityTagline: string;
   websiteLabel: string;
+  menuLabel: string;
   websiteDescription: string;
   eventsHeading: string;
   agendaTitle: string;
@@ -54,6 +55,7 @@ export const treeLinkTranslations = {
       "Descubre el sitio web, la agenda, las redes y los colaboradores de MOSAÏQUE ÉVÉNEMENTS.",
     identityTagline: "Creamos eventos que se viven, se recuerdan y se comparten.",
     websiteLabel: "Visita nuestro sitio web",
+    menuLabel: "Visitar el menú",
     websiteDescription: "Organización y experiencias",
     eventsHeading: "Próximos eventos",
     agendaTitle: "Agenda MOSAÏQUE",
@@ -106,6 +108,7 @@ export const treeLinkTranslations = {
       "Discover the website, agenda, social channels, and collaborators of MOSAÏQUE ÉVÉNEMENTS.",
     identityTagline: "We create events to experience, remember, and share.",
     websiteLabel: "Visit our website",
+    menuLabel: "View the menu",
     websiteDescription: "Event planning and experiences",
     eventsHeading: "Upcoming events",
     agendaTitle: "MOSAÏQUE agenda",
@@ -159,6 +162,7 @@ export const treeLinkTranslations = {
       "Découvrez le site, l’agenda, les réseaux et les collaborateurs de MOSAÏQUE ÉVÉNEMENTS.",
     identityTagline: "Nous créons des événements à vivre, à retenir et à partager.",
     websiteLabel: "Visitez notre site web",
+    menuLabel: "Voir le menu",
     websiteDescription: "Organisation et expériences événementielles",
     eventsHeading: "Événements à venir",
     agendaTitle: "Agenda MOSAÏQUE",

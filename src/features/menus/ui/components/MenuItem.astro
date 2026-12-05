@@ -1,6 +1,7 @@
 ---
 import type { Locale } from "@/core/i18n";
 import { Image } from "astro:assets";
+import Icon from "@/core/common/ui/components/Icon.astro";
 import {
   formatMenuPrice,
   type MenuItem as MenuItemData,
@@ -14,16 +15,22 @@ interface Props {
   item: MenuItemData;
   locale: Locale;
   dessert: boolean;
+  category?: string;
+  treeAppearance?: boolean;
   relatedEvent?: MenuRelatedEvent;
 }
 
-const { item, locale, dessert, relatedEvent } = Astro.props;
+const { item, locale, dessert, relatedEvent, category, treeAppearance = false } = Astro.props;
 const copy = getMenuUiCopy(locale);
+const price = item.pricePending ? copy.pendingPrice : formatMenuPrice(item.price, locale);
 const dialogId = `menu-dish-${item.id}`;
 const image = item.imageId ? menuDishImages[item.imageId] : undefined;
 ---
 
-<li class="menu-page__item" data-menu-dish>
+<li
+  class={treeAppearance ? "tree-link-card tree-link-card--link" : "menu-page__item"}
+  data-menu-dish
+>
   <button
     type="button"
     class="menu-page__item-trigger"
@@ -34,7 +41,11 @@ const image = item.imageId ? menuDishImages[item.imageId] : undefined;
   {
     image ? (
       <Image
-        class="menu-page__item-image"
+        class={
+          treeAppearance
+            ? "tree-link-card__icon menu-page__tree-image"
+            : "menu-page__item-image"
+        }
         src={image}
         alt={item.imageAlt ?? item.name}
         widths={[160, 320, 480]}
@@ -42,6 +53,10 @@ const image = item.imageId ? menuDishImages[item.imageId] : undefined;
         format="webp"
         loading="lazy"
       />
+    ) : treeAppearance ? (
+      <span class="tree-link-card__icon" aria-hidden="true">
+        <Icon name="menu" size={24} />
+      </span>
     ) : (
       <span class="menu-page__item-image menu-page__item-image--pending" aria-hidden="true">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -50,12 +65,17 @@ const image = item.imageId ? menuDishImages[item.imageId] : undefined;
       </span>
     )
   }
-  <div class="menu-page__item-copy">
-    <h3 class="menu-page__item-name">{item.name}</h3>
-    {item.description && <p class="menu-page__item-description">{item.description}</p>}
-    <span class="menu-page__price menu-page__item-price"
-      >{formatMenuPrice(item.price, locale)}</span
-    >
+  <div class={treeAppearance ? "tree-link-card__copy" : "menu-page__item-copy"}>
+    <h3 class={treeAppearance ? undefined : "menu-page__item-name"}>{item.name}</h3>
+    {
+      item.description && (
+        <p class={treeAppearance ? undefined : "menu-page__item-description"}>
+          {item.description}
+        </p>
+      )
+    }
+    {!treeAppearance && <span class="menu-page__price menu-page__item-price">{price}</span>}
   </div>
-  <MenuDishDialog {item} {locale} id={dialogId} {dessert} {relatedEvent} />
+  {treeAppearance && <span class="menu-page__tree-price">{price}</span>}
+  <MenuDishDialog {item} {locale} id={dialogId} {dessert} {relatedEvent} {category} />
 </li>

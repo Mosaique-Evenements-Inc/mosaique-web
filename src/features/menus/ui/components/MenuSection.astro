@@ -9,24 +9,39 @@ interface Props {
   section: MenuSectionData;
   locale: Locale;
   relatedEvent?: MenuRelatedEvent;
+  treeAppearance?: boolean;
 }
 
-const { section, locale, relatedEvent } = Astro.props;
+const { section, locale, relatedEvent, treeAppearance = false } = Astro.props;
 const headingId = `menu-section-${section.id}`;
 const dessert = section.id === "desserts";
+const category = section.id === "food" || dessert ? undefined : section.title;
 ---
 
 <section
-  class:list={["menu-page__section", { "menu-page__section--desserts": dessert }]}
+  class:list={[
+    "menu-page__section",
+    { "menu-page__section--desserts": dessert, "tree-link__section": treeAppearance },
+  ]}
   aria-labelledby={headingId}
 >
-  <div class="menu-page__section-heading">
-    <MenuSectionIcon class="menu-page__section-icon" {dessert} />
-    <Heading as="h2" variant="heading-md" class="menu-page__section-title" id={headingId}>
-      {section.title}
-    </Heading>
-  </div>
-  <ul class="menu-page__items">
-    {section.items.map((item) => <MenuItem {item} {locale} {dessert} {relatedEvent} />)}
+  {
+    treeAppearance ? (
+      <h2 id={headingId}>{section.title}</h2>
+    ) : (
+      <div class="menu-page__section-heading">
+        <MenuSectionIcon class="menu-page__section-icon" {dessert} />
+        <Heading as="h2" variant="heading-md" class="menu-page__section-title" id={headingId}>
+          {section.title}
+        </Heading>
+      </div>
+    )
+  }
+  <ul class:list={["menu-page__items", { "tree-link__card-list": treeAppearance }]}>
+    {
+      section.items.map((item) => (
+        <MenuItem {item} {locale} {dessert} {relatedEvent} {category} {treeAppearance} />
+      ))
+    }
   </ul>
 </section>

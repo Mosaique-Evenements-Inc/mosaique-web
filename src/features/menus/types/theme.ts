@@ -3,6 +3,7 @@ export const MENU_LOGO_ASSET_IDS = ["aoa"] as const;
 export type MenuLogoAssetId = (typeof MENU_LOGO_ASSET_IDS)[number];
 
 export interface MenuThemeConfig {
+  appearance?: "tree";
   backgroundColor: string;
   surfaceColor: string;
   textColor: string;
