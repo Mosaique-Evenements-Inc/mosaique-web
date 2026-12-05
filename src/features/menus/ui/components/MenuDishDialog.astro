@@ -58,7 +58,10 @@ const eventLogo = relatedEvent ? menuLogoAssets[relatedEvent.logoAssetId] : unde
         image && (
           <Image
             src={image}
-            alt={item.imageAlt ?? item.name}
+            alt={
+              item.imageAlt ??
+              (item.imageIllustrative ? `${copy.illustrativeImage} — ${item.name}` : item.name)
+            }
             widths={[480, 800, 1200]}
             sizes="(max-width: 639px) calc(100vw - 1rem), 576px"
             format="webp"
@@ -88,6 +91,11 @@ const eventLogo = relatedEvent ? menuLogoAssets[relatedEvent.logoAssetId] : unde
           <p id={`${id}-description`} class="menu-page__dish-description">
             {item.description}
           </p>
+        )
+      }
+      {
+        image && item.imageIllustrative && (
+          <p class="menu-page__dish-image-note">{copy.illustrativeImage}</p>
         )
       }
       <p class="menu-page__price menu-page__dish-price">

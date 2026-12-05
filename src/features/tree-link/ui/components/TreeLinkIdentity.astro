@@ -39,6 +39,7 @@ const BrandFrame = brandHref ? "a" : "span";
   </BrandFrame>
   <h1 id={headingId} class={title ? "tree-link__tagline" : "visually-hidden"}>
     {title ?? `${name} ${qualifier}`}
+    <slot name="title-decoration" />
   </h1>
   {tagline && <p class="tree-link__tagline">{tagline}</p>}
   <p class="tree-link__location">

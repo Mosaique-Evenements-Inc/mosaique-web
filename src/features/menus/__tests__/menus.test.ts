@@ -106,7 +106,7 @@ const copyTranslations = () => structuredClone(translations);
 test("production registry resolves Alfajores Fleur and Bocaditos", () => {
   assert.deepEqual(
     menuProviders.map(({ slug }) => slug),
-    ["alfajores-fleur", "bocaditos"],
+    ["alfajores-fleur", "noche-velitas"],
   );
   assert.equal(menuProviders[0].id, "alfajores-fleur");
   assert.equal(menuProviders[0].slug, "alfajores-fleur");

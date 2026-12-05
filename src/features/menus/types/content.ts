@@ -3,6 +3,7 @@ export interface MenuItemRecord {
   price: number;
   pricePending?: true;
   imageId?: MenuDishImageId;
+  imageIllustrative?: true;
 }
 
 export interface MenuSectionRecord {
@@ -38,5 +39,13 @@ export const MENU_DISH_IMAGE_IDS = [
   "chicken-chaufa-rice",
   "tiramisu",
   "tres-leches",
+  "bocaditos-combo-familiar",
+  "bocaditos-combo-navidad",
+  "bocaditos-combo-el-ausente",
+  "bocaditos-salchipapa",
+  "bocaditos-tacos-de-carnita",
+  "bocaditos-tequenos",
+  "bocaditos-empanadas",
+  "bocaditos-pastelitos-de-pollo",
 ] as const;
 export type MenuDishImageId = (typeof MENU_DISH_IMAGE_IDS)[number];

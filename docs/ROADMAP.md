@@ -342,12 +342,16 @@ This document is the source of truth for implementation status. The existence of
 ### Menus V1
 
 - **✅ Bocaditos menu and Tree entry implemented locally (2026-12-03).** Tree links open
-  the Spanish menu at `/es/menu/bocaditos/` from each locale. The page reuses the
+  the Spanish Noche Velitas menu at `/es/menu/noche-velitas/` from each locale.
+  The former Bocaditos URLs redirect to the new menu in their respective languages.
+  The page reuses the
   existing menu sections, items, and dish dialogs. The Tree appearance shares the brand
   header, card styling, section labels, and theme preference with `/tree`.
   The cards display the final CAD price in a chip and open the dish details from the full row.
   The combos cost 28, 15, and 8 CAD, the three-piece portions cost 8 CAD, the three tacos
   cost 10 CAD, and the Colombian salchipapa costs 12 CAD.
+  Each item has an illustrative food photo in its card and dish dialog. The dialogs label
+  the illustrations in all three languages.
   Supplier orders, costs, and sales projections stay outside the customer-facing menu.
 
 - **✅ Alfajores Fleur menu redesign and dish details: implemented locally (2026-11-05).**
@@ -762,6 +766,9 @@ This document is the source of truth for implementation status. The existence of
   retained with AOA's wine color; the logo link and all other sections remain unchanged.
 
 ### Tree Link V1
+
+- **QR entry.** The printed `/tree` URL redirects to `/es/tree/`. English Tree content
+  lives at `/tree/en/`, which preserves the separate English version for links and metadata.
 
 - **✅ Step 1 — diagnostic complete.** The public link-in-bio surface was scoped against the
   supplied Paula references, the existing Mosaïque architecture, confirmed business content,

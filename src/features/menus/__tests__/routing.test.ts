@@ -71,18 +71,18 @@ test("static paths enumerate only canonical providers in EN, ES, and FR", () => 
   assert.ok(!english.some(({ params }) => params.provider === "unknown-provider"));
 });
 
-test("production registry emits localized Alfajores Fleur and Bocaditos pages", async () => {
+test("production registry emits localized Alfajores Fleur and Noche Velitas pages", async () => {
   assert.deepEqual(
     getMenuStaticPaths(menuProviders).map(({ params }) => params),
-    [{ provider: "alfajores-fleur" }, { provider: "bocaditos" }],
+    [{ provider: "alfajores-fleur" }, { provider: "noche-velitas" }],
   );
   assert.deepEqual(
     getLocalizedMenuStaticPaths(menuProviders).map(({ params }) => params),
     [
       { locale: "es", provider: "alfajores-fleur" },
-      { locale: "es", provider: "bocaditos" },
+      { locale: "es", provider: "noche-velitas" },
       { locale: "fr", provider: "alfajores-fleur" },
-      { locale: "fr", provider: "bocaditos" },
+      { locale: "fr", provider: "noche-velitas" },
     ],
   );
 
@@ -91,20 +91,41 @@ test("production registry emits localized Alfajores Fleur and Bocaditos pages", 
     "menu/alfajores-fleur/index.html",
     "es/menu/alfajores-fleur/index.html",
     "fr/menu/alfajores-fleur/index.html",
-    "menu/bocaditos/index.html",
-    "es/menu/bocaditos/index.html",
-    "fr/menu/bocaditos/index.html",
+    "menu/noche-velitas/index.html",
+    "es/menu/noche-velitas/index.html",
+    "fr/menu/noche-velitas/index.html",
   ]) {
     await assert.doesNotReject(stat(new URL(path, distUrl)));
   }
-  for (const prefix of ["", "es/", "fr/"]) {
-    const tree = await readFile(new URL(`${prefix}tree/index.html`, distUrl), "utf8");
-    assert.ok(tree.includes('href="/es/menu/bocaditos/"'));
-    const menu = await readFile(new URL(`${prefix}menu/bocaditos/index.html`, distUrl), "utf8");
+  const qrEntry = await readFile(new URL("tree/index.html", distUrl), "utf8");
+  assert.match(qrEntry, /http-equiv="refresh" content="0;url=\/es\/tree\//);
+  for (const [prefix, treePath] of [
+    ["", "tree/en/"],
+    ["es/", "es/tree/"],
+    ["fr/", "fr/tree/"],
+  ]) {
+    const tree = await readFile(new URL(`${treePath}index.html`, distUrl), "utf8");
+    assert.ok(tree.includes('href="/es/menu/noche-velitas/"'));
+    assert.match(tree, /hreflang="en-CA" href="[^"]*\/tree\/en\/"/);
+    const menu = await readFile(
+      new URL(`${prefix}menu/noche-velitas/index.html`, distUrl),
+      "utf8",
+    );
     assert.equal((menu.match(/aria-haspopup="dialog"/g) ?? []).length, 8);
     assert.equal((menu.match(/class="menu-page__tree-price"/g) ?? []).length, 8);
+    assert.equal((menu.match(/<img[^>]*class="[^"]*menu-page__tree-image"/g) ?? []).length, 8);
+    assert.equal((menu.match(/<img[^>]*class="menu-page__dish-photo"/g) ?? []).length, 8);
     assert.ok(menu.includes("menu-page--tree"));
-    assert.ok(menu.includes(`class="tree-link__brand-frame" href="/${prefix}tree/"`));
+    assert.match(menu, /<h1[^>]*>Noche Velitas\s*<span[^>]*aria-hidden="true">🎄 🕯️<\/span>/);
+    assert.match(menu, /<p class="tree-link__tagline">[^<]+<\/p>/);
+    for (const oldSlug of ["bocaditos", "noche-velita"]) {
+      const legacy = await readFile(
+        new URL(`${prefix}menu/${oldSlug}/index.html`, distUrl),
+        "utf8",
+      );
+      assert.ok(legacy.includes(`url=/${prefix}menu/noche-velitas`));
+    }
+    assert.ok(menu.includes(`class="tree-link__brand-frame" href="/${treePath}"`));
     assert.ok(menu.includes("mosaique-tree-link-theme"));
     assert.ok(!menu.includes("mosaique-web-theme"));
   }

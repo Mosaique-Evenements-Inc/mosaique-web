@@ -3,21 +3,23 @@ import type { MenuTranslation } from "../types/index.ts";
 
 export const bocaditosTranslations = {
   en: {
-    title: "Bites",
+    title: "Noche Velitas",
+    description:
+      "Pick your favourites from the menu and let one of our servers know. They’re ready to take your order!",
     sections: {
       combos: {
         title: "Combos",
         items: {
           "large-combo": {
-            name: "Large combo",
+            name: "Combo Familiar",
             description: "4 tequeños, 4 empanadas and 4 chicken pastelitos.",
           },
           "small-combo": {
-            name: "Small combo",
+            name: "Combo Navidad",
             description: "2 tequeños, 2 empanadas and 2 chicken pastelitos.",
           },
           "three-bite-combo": {
-            name: "Three-bite combo",
+            name: "Combo El Ausente",
             description: "1 chicken pastelito, 1 tequeño and 1 empanada.",
           },
         },
@@ -38,21 +40,23 @@ export const bocaditosTranslations = {
     },
   },
   es: {
-    title: "Bocaditos",
+    title: "Noche Velitas",
+    description:
+      "Elige tus favoritos del menú y avísale a uno de nuestros meseros. ¡Están listos para tomar tu pedido!",
     sections: {
       combos: {
         title: "Combos",
         items: {
           "large-combo": {
-            name: "Combo grande",
+            name: "Combo Familiar",
             description: "4 tequeños, 4 empanadas y 4 pastelitos de pollo.",
           },
           "small-combo": {
-            name: "Combo pequeño",
+            name: "Combo Navidad",
             description: "2 tequeños, 2 empanadas y 2 pastelitos de pollo.",
           },
           "three-bite-combo": {
-            name: "Combo de 3 bocaditos",
+            name: "Combo El Ausente",
             description: "1 pastelito de pollo, 1 tequeño y 1 empanada.",
           },
         },
@@ -76,21 +80,23 @@ export const bocaditosTranslations = {
     },
   },
   fr: {
-    title: "Bouchées",
+    title: "Noche Velitas",
+    description:
+      "Choisissez vos coups de cœur dans le menu et faites signe à notre équipe. Nous sommes prêts à prendre votre commande!",
     sections: {
       combos: {
         title: "Combos",
         items: {
           "large-combo": {
-            name: "Grand combo",
+            name: "Combo Familiar",
             description: "4 tequeños, 4 empanadas et 4 pastelitos au poulet.",
           },
           "small-combo": {
-            name: "Petit combo",
+            name: "Combo Navidad",
             description: "2 tequeños, 2 empanadas et 2 pastelitos au poulet.",
           },
           "three-bite-combo": {
-            name: "Combo de 3 bouchées",
+            name: "Combo El Ausente",
             description: "1 pastelito au poulet, 1 tequeño et 1 empanada.",
           },
         },

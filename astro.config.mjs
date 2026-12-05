@@ -13,6 +13,14 @@ const site = process.env.SITE_URL;
 
 export default defineConfig({
   site,
+  redirects: {
+    "/menu/bocaditos": "/menu/noche-velitas",
+    "/menu/noche-velita": "/menu/noche-velitas",
+    "/es/menu/bocaditos": "/es/menu/noche-velitas",
+    "/es/menu/noche-velita": "/es/menu/noche-velitas",
+    "/fr/menu/bocaditos": "/fr/menu/noche-velitas",
+    "/fr/menu/noche-velita": "/fr/menu/noche-velitas",
+  },
   env: {
     schema: {
       SUPABASE_URL: envField.string({ context: "client", access: "public", optional: true }),

@@ -3,6 +3,7 @@ import type { Locale } from "@/core/i18n/config/locales";
 const menuUiCopy = {
   en: {
     languages: "Menu language",
+    illustrativeImage: "Illustrative image",
     socialLinks: "Provider social profiles",
     opensNewTab: "opens in a new tab",
     attribution: "Discover the Mosaïque universe",
@@ -17,6 +18,7 @@ const menuUiCopy = {
   },
   es: {
     languages: "Idioma del menú",
+    illustrativeImage: "Imagen ilustrativa",
     socialLinks: "Redes sociales del establecimiento",
     opensNewTab: "se abre en una pestaña nueva",
     attribution: "Descubre el universo Mosaïque",
@@ -31,6 +33,7 @@ const menuUiCopy = {
   },
   fr: {
     languages: "Langue du menu",
+    illustrativeImage: "Image à titre indicatif",
     socialLinks: "Réseaux sociaux de l’établissement",
     opensNewTab: "s’ouvre dans un nouvel onglet",
     attribution: "Découvrez l’univers Mosaïque",
@@ -47,6 +50,7 @@ const menuUiCopy = {
   Locale,
   {
     languages: string;
+    illustrativeImage: string;
     socialLinks: string;
     opensNewTab: string;
     attribution: string;

@@ -88,7 +88,17 @@ const logoImage = theme.logo ? menuLogoAssets[theme.logo.assetId] : undefined;
               title={menu.title}
               tagline={menu.description}
               location={treeLinkContent.brand.location}
-            />
+            >
+              {provider.id === "bocaditos" && (
+                <span
+                  slot="title-decoration"
+                  class="menu-page__title-decoration"
+                  aria-hidden="true"
+                >
+                  🎄 🕯️
+                </span>
+              )}
+            </TreeLinkIdentity>
           ) : (
             <header class="menu-page__header">
               <div class="menu-page__brand-identity">

@@ -1,5 +1,5 @@
 ---
-import TreeLinkPage from "@/features/tree-link/ui/pages/TreeLinkPage.astro";
----
+import { getLocalizedHref } from "@/core/i18n";
 
-<TreeLinkPage />
+return Astro.redirect(getLocalizedHref("/tree", "es"), 307);
+---

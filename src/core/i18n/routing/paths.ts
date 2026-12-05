@@ -19,13 +19,18 @@ export function getLocaleFromUrl(url: URL | string): Locale {
 }
 
 export function getLocalizedPath(path: string, locale: Locale): string {
-  return getRelativeLocaleUrl(locale, cleanPath(path));
+  const contentPath = cleanPath(path);
+  return getRelativeLocaleUrl(
+    locale,
+    contentPath === "tree" && locale === "en" ? "tree/en" : contentPath,
+  );
 }
 
 export function getContentPathFromUrl(url: URL | string): string {
   const resolvedUrl = typeof url === "string" ? new URL(url, "https://mosaique.local") : url;
   const currentLocale = getLocaleFromUrl(resolvedUrl);
   const currentPath = cleanPath(resolvedUrl.pathname);
+  if (currentPath === "tree/en") return "tree";
   const localePrefix = localeConfig[currentLocale].path;
 
   if (!localePrefix) return currentPath;

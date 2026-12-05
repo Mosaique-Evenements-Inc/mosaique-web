@@ -82,17 +82,17 @@ const canonicalShareUrl = Astro.site ? new URL(treePath, Astro.site).href : unde
         style="--tree-link-section-index:0"
       >
         <TreeLinkActionCard
+          label={treeText.menuLabel}
+          description={getLocalizedMenu(bocaditosMenu, locale).title}
+          href={getLocalizedHref(getMenuContentPath(bocaditosMenu), "es")}
+          icon="menu"
+        />
+        <TreeLinkActionCard
           label={treeText.websiteLabel}
           description={treeText.websiteDescription}
           href={getLocalizedHref(treeLinkContent.website.href, locale)}
           imageIcon={websiteIcon}
           highlight
-        />
-        <TreeLinkActionCard
-          label={treeText.menuLabel}
-          description={getLocalizedMenu(bocaditosMenu, locale).title}
-          href={getLocalizedHref(getMenuContentPath(bocaditosMenu), "es")}
-          icon="menu"
         />
       </div>
 

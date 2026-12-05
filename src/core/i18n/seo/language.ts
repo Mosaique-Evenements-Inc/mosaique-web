@@ -1,6 +1,5 @@
-import { getRelativeLocaleUrl } from "astro:i18n";
-
 import { localeConfig, supportedLocales, type Locale } from "../config/locales";
+import { getLocalizedPath } from "../routing/paths";
 
 export function getLanguageTag(locale: Locale): string {
   return localeConfig[locale].languageTag;
@@ -12,7 +11,7 @@ export function getOpenGraphLocale(locale: Locale): string {
 
 export function getLocaleAlternates(path: string) {
   return supportedLocales.map((locale) => ({
-    href: getRelativeLocaleUrl(locale, path.replace(/^\/+/, "")),
+    href: getLocalizedPath(path, locale),
     hreflang: getLanguageTag(locale),
   }));
 }

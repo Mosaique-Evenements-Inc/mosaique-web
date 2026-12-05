@@ -47,9 +47,12 @@ const image = item.imageId ? menuDishImages[item.imageId] : undefined;
             : "menu-page__item-image"
         }
         src={image}
-        alt={item.imageAlt ?? item.name}
+        alt={
+          item.imageAlt ??
+          (item.imageIllustrative ? `${copy.illustrativeImage} — ${item.name}` : item.name)
+        }
         widths={[160, 320, 480]}
-        sizes="(max-width: 639px) 40vw, 240px"
+        sizes={treeAppearance ? "72px" : "(max-width: 639px) 40vw, 240px"}
         format="webp"
         loading="lazy"
       />
